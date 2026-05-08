@@ -1,0 +1,20 @@
+name: 'dbt_flux'
+version: '0.1.0'
+config-version: 2
+
+require-dbt-version: [">=1.7.0"]
+
+# This package only ships macros; no models of its own.
+macro-paths: ["macros"]
+
+# Default config namespace for vars used by the macros.
+vars:
+  # Path to the dbt-flux CLI executable. Override per-environment if needed
+  # (e.g. when running inside Docker or with a custom venv).
+  dbt_flux_cli: "dbt-flux"
+
+  # Default batch size used by both materializations when not set per-model.
+  dbt_flux_default_batch_size: 50000
+
+  # If true, the CLI process inherits the current dbt --profiles-dir.
+  dbt_flux_pass_profiles_dir: true
